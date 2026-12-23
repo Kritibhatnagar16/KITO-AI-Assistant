@@ -1,0 +1,8 @@
+Flask
+google-genai
+ddgs
+waitress
+python-dotenv
+PyMuPDF
+python-docx
+openpyxl

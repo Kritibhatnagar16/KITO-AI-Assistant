@@ -1,0 +1,1489 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KITO.AI — Think Smarter</title>
+<meta name="description" content="KITO.AI — Your AI-powered space for ideas, answers and discovery.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0b0d14;
+  --sidebar:#10131d;
+  --panel:#151925;
+  --panel2:#1c2230;
+  --text:#f4f4fa;
+  --muted:#9299aa;
+  --border:rgba(255,255,255,.09);
+  --accent:#a78bfa;
+  --accent2:#7455df;
+  --user:#28223e;
+  --shadow:0 18px 55px rgba(0,0,0,.24);
+}
+
+[data-theme="light"] {
+  --bg:#f5f5fa;
+  --sidebar:#ffffff;
+  --panel:#ffffff;
+  --panel2:#f0eff8;
+  --text:#191827;
+  --muted:#777589;
+  --border:rgba(30,25,60,.10);
+  --accent:#7958dc;
+  --accent2:#6240c4;
+  --user:#eee9ff;
+  --shadow:0 18px 55px rgba(30,20,60,.08);
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+
+.app {
+  min-height:100vh;
+  display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width:275px;
+  flex-shrink:0;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  padding:22px 16px;
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s;
+  z-index:20;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:3px 8px 25px;
+}
+
+.brand-mark {
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#c6adff,#7652dc);
+  color:white;
+  font:700 22px 'Space Grotesk';
+  box-shadow:0 7px 25px rgba(140,100,230,.25);
+}
+
+.brand-name {
+  font:700 23px 'Space Grotesk';
+  letter-spacing:-1px;
+}
+
+.brand-name span {color:var(--accent)}
+
+.new-chat {
+  width:100%;
+  padding:13px 14px;
+  border-radius:12px;
+  background:linear-gradient(120deg,rgba(167,139,250,.15),rgba(116,85,223,.08));
+  color:var(--text);
+  border:1px solid rgba(167,139,250,.35);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.new-chat:hover {border-color:var(--accent);transform:translateY(-1px)}
+
+.side-heading {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.7px;
+  margin:29px 8px 12px;
+}
+
+.history-list {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  overflow-y:auto;
+  max-height:calc(100vh - 310px);
+}
+
+.history-item {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:10px 9px;
+  border:1px solid transparent;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:12px;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.history-item:hover {
+  background:var(--panel2);
+  color:var(--text);
+}
+
+.history-item.active {
+  background:var(--panel2);
+  border-color:var(--border);
+  color:var(--text);
+}
+
+.history-title {
+  flex:1;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.history-actions {
+  display:flex;
+  gap:3px;
+  opacity:0;
+}
+
+.history-item:hover .history-actions,
+.history-item.active .history-actions {opacity:1}
+
+.history-actions button {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:3px;
+  border-radius:5px;
+  font-size:13px;
+}
+
+.history-actions button:hover {color:var(--accent)}
+
+.empty-history {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  padding:5px 9px;
+}
+
+.sidebar-bottom {margin-top:auto}
+
+.workspace-card {
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:13px;
+  padding:13px;
+}
+
+.workspace-top {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.status-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#43c98a;
+  box-shadow:0 0 10px #43c98a;
+}
+
+.workspace-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin:9px 0 0;
+}
+
+.credit {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  padding:15px 7px 0;
+}
+
+.credit strong {color:var(--text)}
+
+/* MAIN */
+
+.main {
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.topbar {
+  height:70px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+.top-left {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.top-label {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.top-actions {
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+
+.icon-btn {
+  width:38px;
+  height:38px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  font-size:16px;
+}
+
+.icon-btn:hover {border-color:var(--accent)}
+
+.mobile-brand {
+  display:none;
+  font:700 19px 'Space Grotesk';
+}
+
+.main-content {
+  width:min(940px,100%);
+  margin:0 auto;
+  padding:38px 32px 25px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+.welcome {
+  text-align:center;
+  margin:50px 0 32px;
+}
+
+.welcome-symbol {
+  width:72px;
+  height:72px;
+  border-radius:24px;
+  margin:0 auto 22px;
+  display:grid;
+  place-items:center;
+  color:white;
+  font:700 31px 'Space Grotesk';
+  background:linear-gradient(135deg,#c3aaff,#7652dc);
+  box-shadow:0 12px 40px rgba(133,94,220,.25);
+  position:relative;
+}
+
+.welcome-symbol:after {
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border:1px solid rgba(167,139,250,.25);
+  border-radius:29px;
+}
+
+.eyebrow {
+  color:var(--accent);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2.5px;
+}
+
+h1 {
+  font:600 clamp(32px,5vw,48px) 'Space Grotesk';
+  letter-spacing:-2px;
+  line-height:1.12;
+  margin:15px 0 13px;
+}
+
+h1 span {
+  background:linear-gradient(90deg,#c2aaff,#8b71ef);
+  background-clip:text;
+  color:transparent;
+}
+
+.welcome-text {
+  max-width:490px;
+  margin:auto;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.suggestions {
+  width:100%;
+  max-width:700px;
+  margin:0 auto 28px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.suggestion {
+  text-align:left;
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--panel);
+  color:var(--text);
+  transition:.2s;
+}
+
+.suggestion:hover {
+  transform:translateY(-2px);
+  border-color:var(--accent);
+}
+
+.s-icon {
+  font-size:20px;
+  margin-bottom:11px;
+}
+
+.suggestion strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.suggestion small {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* CHAT */
+
+.chat-area {
+  display:none;
+  flex-direction:column;
+  gap:23px;
+  padding:10px 0 28px;
+  flex:1;
+}
+
+.message {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  width:100%;
+}
+
+.message.user {flex-direction:row-reverse}
+
+.avatar {
+  width:35px;
+  height:35px;
+  flex-shrink:0;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:white;
+  font:700 13px 'Space Grotesk';
+  background:linear-gradient(135deg,#c0a5ff,#7652dc);
+}
+
+.user .avatar {
+  background:var(--panel2);
+  color:var(--text);
+}
+
+.bubble {
+  max-width:min(700px,86%);
+  padding:14px 17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:4px 16px 16px 16px;
+  font-size:14px;
+  line-height:1.75;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.user .bubble {
+  background:var(--user);
+  border-radius:16px 4px 16px 16px;
+}
+
+.message-attachments {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:10px;
+}
+
+.attachment-tag {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 9px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.sources {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:13px;
+}
+
+.source-link {
+  display:inline-block;
+  color:var(--accent);
+  font-size:11px;
+  text-decoration:none;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  padding:7px 10px;
+  border-radius:9px;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.source-link:hover {border-color:var(--accent)}
+
+.typing {
+  display:flex;
+  gap:5px;
+  padding:8px 2px;
+}
+
+.typing span {
+  width:7px;
+  height:7px;
+  background:var(--accent);
+  border-radius:50%;
+  animation:bounce 1s infinite;
+}
+
+.typing span:nth-child(2) {animation-delay:.15s}
+.typing span:nth-child(3) {animation-delay:.3s}
+
+@keyframes bounce {
+  0%,60%,100% {transform:translateY(0);opacity:.4}
+  30% {transform:translateY(-5px);opacity:1}
+}
+
+/* COMPOSER */
+
+.composer-wrap {
+  margin-top:auto;
+  padding-top:15px;
+}
+
+.composer {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:13px 14px 11px;
+  box-shadow:var(--shadow);
+  transition:border-color .2s;
+}
+
+.composer:focus-within {border-color:var(--accent)}
+
+textarea {
+  display:block;
+  width:100%;
+  resize:none;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  font-size:14px;
+  min-height:48px;
+  max-height:150px;
+  line-height:1.6;
+  padding:5px 4px;
+}
+
+textarea::placeholder {color:var(--muted)}
+
+.composer-tools {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.attach-btn {
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--muted);
+  border-radius:10px;
+  padding:8px 11px;
+  font-size:12px;
+  transition:.2s;
+}
+
+.attach-btn:hover {
+  color:var(--accent);
+  border-color:var(--accent);
+}
+
+.composer-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:9px;
+  gap:10px;
+}
+
+.composer-hint {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.send-btn {
+  border:0;
+  border-radius:11px;
+  padding:10px 17px;
+  color:white;
+  background:linear-gradient(135deg,#a78bfa,#7652dc);
+  font-weight:700;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:.2s;
+}
+
+.send-btn:hover {filter:brightness(1.12);transform:translateY(-1px)}
+.send-btn:disabled {opacity:.5;cursor:not-allowed;transform:none}
+
+.file-preview {
+  display:none;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:7px 3px 9px;
+}
+
+.file-chip {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  max-width:220px;
+  padding:7px 9px;
+  border-radius:9px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  font-size:11px;
+}
+
+.file-chip span {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.file-chip button {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:0 2px;
+}
+
+.file-chip button:hover {color:#ff7777}
+
+.disclaimer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  margin:11px 0 0;
+}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:11px;
+  padding:11px 16px;
+  font-size:12px;
+  z-index:100;
+  display:none;
+  box-shadow:var(--shadow);
+}
+
+.mobile-overlay {
+  display:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px) {
+  .sidebar {
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    transform:translateX(-100%);
+    width:285px;
+    box-shadow:var(--shadow);
+  }
+
+  .sidebar.open {transform:translateX(0)}
+
+  .mobile-overlay.show {
+    display:block;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:15;
+  }
+
+  .topbar {height:64px;padding:0 15px}
+  .mobile-brand {display:block}
+  .top-label {display:none}
+  .main-content {padding:25px 15px 20px}
+  .welcome {margin:30px 0 25px}
+  .suggestions {gap:9px}
+  .suggestion {padding:13px}
+  .bubble {max-width:88%;font-size:13px}
+  .composer-hint {display:none}
+}
+
+@media(max-width:420px) {
+  .suggestions {grid-template-columns:1fr}
+  .suggestion {display:flex;align-items:center;gap:12px}
+  .s-icon {margin:0;min-width:22px}
+  .suggestion small {display:none}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div class="brand-name">KITO<span>.AI</span></div>
+    </div>
+
+    <button class="new-chat" id="newChat">
+      <span>＋</span> Start a new chat
+    </button>
+
+    <div class="side-heading">RECENT CONVERSATIONS</div>
+
+    <div class="history-list" id="historyList">
+      <div class="empty-history">Your conversations will appear here.</div>
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <div class="workspace-card">
+        <div class="workspace-top">
+          <span class="status-dot"></span>
+          KITO workspace
+        </div>
+        <p>Your personal space for ideas, learning, research and discovery.</p>
+      </div>
+
+      <div class="credit">
+        Designed &amp; Developed by<br>
+        <strong>Kriti Bhatnagar</strong>
+      </div>
+
+    </div>
+  </aside>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div class="top-left">
+        <button class="icon-btn" id="menuBtn" title="Open menu">☰</button>
+        <div class="mobile-brand">KITO<span style="color:var(--accent)">.AI</span></div>
+        <span class="top-label">An intelligent space for exploration</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" title="Switch theme">☼</button>
+      </div>
+
+    </header>
+
+    <section class="main-content">
+
+      <div class="welcome" id="welcome">
+
+        <div class="welcome-symbol">K</div>
+
+        <div class="eyebrow">YOUR IDEAS START HERE</div>
+
+        <h1>Think smarter.<br><span>Explore further.</span></h1>
+
+        <p class="welcome-text">
+          Meet your AI-powered workspace for answers, ideas,
+          learning and real-time discovery. What shall we explore today?
+        </p>
+
+      </div>
+
+      <div class="suggestions" id="suggestions">
+
+        <button class="suggestion"
+          data-prompt="Explain artificial intelligence in simple words with real-life examples.">
+          <div class="s-icon">✦</div>
+          <div>
+            <strong>Understand something</strong>
+            <small>Explore concepts and make complex topics simple.</small>
+          </div>
+        </button>
+
+        <button class="suggestion"
+          data-prompt="Create a practical roadmap to learn Python from beginner to intermediate.">
+          <div class="s-icon">⌘</div>
+          <div>
+            <strong>Build a new skill</strong>
+            <small>Get a clear learning roadmap and practical steps.</small>
+          </div>
+        </button>
+
+        <button class="suggestion"
+          data-prompt="Find the latest developments in artificial intelligence.">
+          <div class="s-icon">◉</div>
+          <div>
+            <strong>Explore what's new</strong>
+            <small>Discover recent developments and information.</small>
+          </div>
+        </button>
+
+        <button class="suggestion"
+          data-prompt="Suggest an innovative AI project idea for a student portfolio.">
+          <div class="s-icon">⌁</div>
+          <div>
+            <strong>Create something</strong>
+            <small>Brainstorm ideas and turn them into projects.</small>
+          </div>
+        </button>
+
+      </div>
+
+      <div class="chat-area" id="chatArea" aria-live="polite"></div>
+
+      <div class="composer-wrap">
+
+        <div class="composer">
+
+          <textarea
+            id="messageInput"
+            rows="2"
+            placeholder="Ask KITO anything..."
+            aria-label="Type your message">
+          </textarea>
+
+          <div class="file-preview" id="filePreview"></div>
+
+          <div class="composer-bottom">
+
+            <div class="composer-tools">
+              <button class="attach-btn" id="attachBtn">
+                ＋ Attach files
+              </button>
+
+              <input
+                type="file"
+                id="fileInput"
+                hidden
+                multiple
+                accept=".pdf,.docx,.txt,.csv,.xlsx,.png,.jpg,.jpeg,.webp">
+            </div>
+
+            <span class="composer-hint">
+              Enter to send · Shift + Enter for a new line
+            </span>
+
+            <button class="send-btn" id="sendBtn">
+              Send <span>➤</span>
+            </button>
+
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          KITO.AI can make mistakes. Verify important information.
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const input = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+const chatArea = document.getElementById("chatArea");
+const welcome = document.getElementById("welcome");
+const suggestions = document.getElementById("suggestions");
+const historyList = document.getElementById("historyList");
+const fileInput = document.getElementById("fileInput");
+const filePreview = document.getElementById("filePreview");
+const sidebar = document.getElementById("sidebar");
+const mobileOverlay = document.getElementById("mobileOverlay");
+
+let activeConversationId = null;
+let isSending = false;
+let selectedFiles = [];
+
+
+/* =====================================
+   BASIC UI
+===================================== */
+
+function showChat() {
+  welcome.style.display = "none";
+  suggestions.style.display = "none";
+  chatArea.style.display = "flex";
+}
+
+function showWelcome() {
+  chatArea.style.display = "none";
+  welcome.style.display = "block";
+  suggestions.style.display = "grid";
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 2600);
+}
+
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  mobileOverlay.classList.remove("show");
+}
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  mobileOverlay.classList.toggle("show");
+});
+
+mobileOverlay.addEventListener("click", closeSidebar);
+
+
+/* =====================================
+   MESSAGE RENDERING
+===================================== */
+
+function addMessage(role, content, sources = [], attachments = []) {
+
+  const row = document.createElement("div");
+  row.className = "message " + (role === "assistant" ? "bot" : "user");
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = role === "user" ? "Y" : "K";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  const text = document.createElement("div");
+  text.textContent = content || "";
+  bubble.appendChild(text);
+
+  if (attachments.length) {
+
+    const attachmentBox = document.createElement("div");
+    attachmentBox.className = "message-attachments";
+
+    attachments.forEach(file => {
+
+      const tag = document.createElement("div");
+      tag.className = "attachment-tag";
+
+      const name = document.createElement("span");
+      name.textContent = "📎 " + file.name;
+
+      tag.appendChild(name);
+      attachmentBox.appendChild(tag);
+    });
+
+    bubble.appendChild(attachmentBox);
+  }
+
+  if (sources.length && role === "assistant") {
+
+    const sourceBox = document.createElement("div");
+    sourceBox.className = "sources";
+
+    sources.forEach(source => {
+
+      if (!source || !source.url) return;
+
+      try {
+        const parsed = new URL(source.url);
+
+        if (!["http:", "https:"].includes(parsed.protocol)) return;
+
+        const link = document.createElement("a");
+
+        link.className = "source-link";
+        link.href = parsed.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "↗ " + (source.title || parsed.hostname);
+
+        sourceBox.appendChild(link);
+
+      } catch (_) {}
+    });
+
+    bubble.appendChild(sourceBox);
+  }
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  chatArea.appendChild(row);
+
+  row.scrollIntoView({behavior:"smooth", block:"end"});
+
+  return row;
+}
+
+
+function showTyping() {
+
+  const row = document.createElement("div");
+  row.className = "message bot";
+  row.id = "typingIndicator";
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = "K";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+
+  bubble.innerHTML =
+    '<div class="typing"><span></span><span></span><span></span></div>';
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+
+  chatArea.appendChild(row);
+  row.scrollIntoView({behavior:"smooth", block:"end"});
+}
+
+
+/* =====================================
+   FILE ATTACHMENTS
+===================================== */
+
+document.getElementById("attachBtn").addEventListener("click", () => {
+  fileInput.click();
+});
+
+fileInput.addEventListener("change", () => {
+
+  const incoming = Array.from(fileInput.files || []);
+
+  for (const file of incoming) {
+
+    const allowed = [
+      "pdf", "docx", "txt", "csv", "xlsx",
+      "png", "jpg", "jpeg", "webp"
+    ];
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!allowed.includes(extension)) {
+      showToast("This file type is not supported.");
+      continue;
+    }
+
+    if (file.size > 18 * 1024 * 1024) {
+      showToast("Each file must be smaller than 18 MB.");
+      continue;
+    }
+
+    if (selectedFiles.length >= 5) {
+      showToast("You can attach up to 5 files at a time.");
+      break;
+    }
+
+    if (!selectedFiles.some(item =>
+      item.name === file.name && item.size === file.size
+    )) {
+      selectedFiles.push(file);
+    }
+  }
+
+  fileInput.value = "";
+  renderFilePreview();
+});
+
+
+function renderFilePreview() {
+
+  filePreview.innerHTML = "";
+
+  if (!selectedFiles.length) {
+    filePreview.style.display = "none";
+    return;
+  }
+
+  filePreview.style.display = "flex";
+
+  selectedFiles.forEach((file, index) => {
+
+    const chip = document.createElement("div");
+    chip.className = "file-chip";
+
+    const name = document.createElement("span");
+    name.textContent = "📎 " + file.name;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.title = "Remove file";
+
+    remove.addEventListener("click", () => {
+      selectedFiles.splice(index, 1);
+      renderFilePreview();
+    });
+
+    chip.appendChild(name);
+    chip.appendChild(remove);
+    filePreview.appendChild(chip);
+  });
+}
+
+
+/* =====================================
+   CONVERSATION HISTORY
+===================================== */
+
+async function loadConversations() {
+
+  try {
+
+    const response = await fetch("/conversations");
+    const data = await response.json();
+
+    if (!response.ok) throw new Error("Could not load conversations.");
+
+    historyList.innerHTML = "";
+
+    const conversations = data.conversations || [];
+
+    if (!conversations.length) {
+      historyList.innerHTML =
+        '<div class="empty-history">Your conversations will appear here.</div>';
+      return;
+    }
+
+    conversations.forEach(conversation => {
+
+      const item = document.createElement("div");
+
+      item.className = "history-item" +
+        (conversation.id === activeConversationId ? " active" : "");
+
+      const icon = document.createElement("span");
+      icon.textContent = "◈";
+
+      const title = document.createElement("div");
+      title.className = "history-title";
+      title.textContent = conversation.title || "New conversation";
+      title.title = conversation.title || "New conversation";
+
+      const actions = document.createElement("div");
+      actions.className = "history-actions";
+
+      const renameBtn = document.createElement("button");
+      renameBtn.textContent = "✎";
+      renameBtn.title = "Rename";
+
+      renameBtn.addEventListener("click", event => {
+        event.stopPropagation();
+        renameConversation(conversation.id, conversation.title);
+      });
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "×";
+      deleteBtn.title = "Delete";
+
+      deleteBtn.addEventListener("click", event => {
+        event.stopPropagation();
+        deleteConversation(conversation.id);
+      });
+
+      actions.appendChild(renameBtn);
+      actions.appendChild(deleteBtn);
+
+      item.appendChild(icon);
+      item.appendChild(title);
+      item.appendChild(actions);
+
+      item.addEventListener("click", () => {
+        openConversation(conversation.id);
+      });
+
+      historyList.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error(error);
+    historyList.innerHTML =
+      '<div class="empty-history">Could not load chat history.</div>';
+  }
+}
+
+
+async function createNewConversation() {
+
+  const response = await fetch("/conversations", {
+    method: "POST"
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Could not create a conversation.");
+  }
+
+  return data.id;
+}
+
+
+async function openConversation(conversationId) {
+
+  if (isSending) return;
+
+  try {
+
+    const response = await fetch(
+      "/conversations/" + encodeURIComponent(conversationId)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Could not open conversation.");
+    }
+
+    activeConversationId = conversationId;
+    chatArea.innerHTML = "";
+
+    if (data.messages && data.messages.length) {
+
+      showChat();
+
+      data.messages.forEach(message => {
+
+        addMessage(
+          message.role,
+          message.content,
+          [],
+          message.attachments || []
+        );
+      });
+
+    } else {
+      showWelcome();
+    }
+
+    await loadConversations();
+    closeSidebar();
+
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+
+async function renameConversation(id, oldTitle) {
+
+  const title = prompt("Enter a new conversation name:", oldTitle || "");
+
+  if (!title || !title.trim()) return;
+
+  try {
+
+    const response = await fetch(
+      "/conversations/" + encodeURIComponent(id),
+      {
+        method: "PATCH",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({title:title.trim()})
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Could not rename conversation.");
+    }
+
+    await loadConversations();
+    showToast("Conversation renamed.");
+
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+
+async function deleteConversation(id) {
+
+  if (!confirm("Delete this conversation permanently?")) return;
+
+  try {
+
+    const response = await fetch(
+      "/conversations/" + encodeURIComponent(id),
+      {method:"DELETE"}
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Could not delete conversation.");
+    }
+
+    if (activeConversationId === id) {
+      resetChat();
+    }
+
+    await loadConversations();
+    showToast("Conversation deleted.");
+
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+
+/* =====================================
+   SEND MESSAGE
+===================================== */
+
+async function sendMessage(text) {
+
+  const message = (text || input.value).trim();
+
+  if ((!message && !selectedFiles.length) || isSending) return;
+
+  showChat();
+
+  const filesToSend = [...selectedFiles];
+
+  addMessage(
+    "user",
+    message || "Please analyse the attached file(s).",
+    [],
+    filesToSend.map(file => ({name:file.name}))
+  );
+
+  input.value = "";
+  input.style.height = "auto";
+
+  selectedFiles = [];
+  renderFilePreview();
+
+  isSending = true;
+  sendBtn.disabled = true;
+
+  showTyping();
+
+  try {
+
+    const formData = new FormData();
+
+    formData.append("message", message);
+    formData.append("conversation_id", activeConversationId || "");
+
+    filesToSend.forEach(file => {
+      formData.append("files", file);
+    });
+
+    const response = await fetch("/chat", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById("typingIndicator")?.remove();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong.");
+    }
+
+    activeConversationId = data.conversation_id;
+
+    addMessage(
+      "assistant",
+      data.reply || "I couldn't generate an answer. Please try again.",
+      data.sources || []
+    );
+
+    await loadConversations();
+
+  } catch (error) {
+
+    document.getElementById("typingIndicator")?.remove();
+
+    addMessage(
+      "assistant",
+      "I couldn't complete your request.\n\n" + error.message
+    );
+
+    showToast(error.message);
+
+  } finally {
+
+    isSending = false;
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+
+/* =====================================
+   NEW CHAT AND INPUT EVENTS
+===================================== */
+
+function resetChat() {
+
+  if (isSending) return;
+
+  activeConversationId = null;
+
+  chatArea.innerHTML = "";
+  input.value = "";
+  selectedFiles = [];
+
+  renderFilePreview();
+  showWelcome();
+
+  loadConversations();
+  closeSidebar();
+
+  input.focus();
+}
+
+document.getElementById("newChat").addEventListener("click", resetChat);
+
+sendBtn.addEventListener("click", () => sendMessage());
+
+input.addEventListener("keydown", event => {
+
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 150) + "px";
+});
+
+document.querySelectorAll(".suggestion").forEach(button => {
+
+  button.addEventListener("click", () => {
+    sendMessage(button.dataset.prompt);
+  });
+});
+
+
+/* =====================================
+   THEME
+===================================== */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+
+  document.documentElement.dataset.theme = theme;
+
+  localStorage.setItem("kito-theme", theme);
+
+  themeToggle.textContent = theme === "dark" ? "☼" : "☾";
+}
+
+setTheme(localStorage.getItem("kito-theme") || "dark");
+
+themeToggle.addEventListener("click", () => {
+
+  const current = document.documentElement.dataset.theme;
+
+  setTheme(current === "dark" ? "light" : "dark");
+});
+
+
+/* =====================================
+   STARTUP
+===================================== */
+
+loadConversations();
+</script>
+</body>
+</html>
