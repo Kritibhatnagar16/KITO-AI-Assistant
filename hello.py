@@ -651,15 +651,12 @@ def prepare_history(conversation_id, current_message_id):
 
 @app.route("/")
 def home():
-
     return send_file(BASE_DIR / "index.html")
 
 
 @app.route("/health")
 def health():
-
     try:
-
         with get_db() as db:
             db.execute("SELECT 1")
 
@@ -670,7 +667,6 @@ def health():
         })
 
     except Exception as error:
-
         print("Health check error:", repr(error))
 
         return jsonify({
@@ -678,6 +674,33 @@ def health():
             "database": "error"
         }), 500
 
+
+# ==========================================
+# GEMINI DIAGNOSTIC TEST
+# ==========================================
+
+@app.route("/test-gemini")
+def test_gemini():
+    try:
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents="Reply with exactly: KITO AI is working!"
+        )
+
+        return jsonify({
+            "status": "success",
+            "model": MODEL_NAME,
+            "reply": response.text
+        })
+
+    except Exception as error:
+        print("GEMINI TEST ERROR:", repr(error))
+        traceback.print_exc()
+
+        return jsonify({
+            "status": "failed",
+            "error": repr(error)
+        }), 500
 
 # ==========================================
 # 7. CONVERSATIONS
